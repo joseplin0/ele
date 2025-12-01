@@ -1,0 +1,34 @@
+@charset "utf-8";
+/* CSS Document */
+body,ol,ul,h1,h2,h3,h4,h5,h6,p,th,td,dl,dd,form,fieldset,legend,input,textarea,select,td{margin:0;padding:0;}
+body{font-size:.8533rem;font-family:'Helvetica Neue',Tahoma,Arial,'PingFangSC-Regular','Hiragino Sans GB','Microsoft Yahei','sans-serif'; word-wrap:break-word;}
+a,u,s,del{color:#666;text-decoration:none}
+fieldset ,a img,.bor0 {border:0;}
+i,em,b{font-style:normal;font-weight:100;}
+li{list-style:none}
+img{vertical-align:middle}
+table{border-collapse:collapse;}
+.ind2{text-indent:2em}
+input,textarea{outline:none;}
+textarea{resize:none;}
+
+
+
+.over{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.vcenter{vertical-align:middle;width:0;height:100%;display:inline-block;}
+.clear{zoom:1;}
+.clear:after{content:"";clear:both;display:block;height:0;overflow:hidden; visibility:hidden;
+}
+.l{float:left;}
+.r{float:right;}
+
+
+
+.margin{margin:0 auto;width:990px;}
+
+
+
+
+
+
+

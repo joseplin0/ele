@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>饿了么</title>
+    <meta name="viewport" content="width=device-width, user-scalable=no,minimal-ui, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.css" />
+    <link rel="stylesheet" type="text/css" href="css/public.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <script src="js/rem.js"></script>
+    <script>
+        window.PointerEvent = undefined
+    </script>
+</head>
+
+<body>
+    <!-- 地址搜索页 -->
+    <div class="section" id="search">
+        <div class="top">
+            <a href="javacript:;">&lt;</a>
+            <h3>选择地址</h3>
+            <form id="addressform" action="#">
+                <input type="search" id="addressinput" autocomplete="off" placeholder="请输入地址">
+            </form>
+        </div>
+        <div class="top-box"></div>
+        <ul class="search-content"></ul>
+    </div>
+    <!-- 商家列表页 -->
+    <div class="section" id="store">
+        <div class="header">
+            <div class="top">
+                <div class="location"></div>
+                <div class="weather"></div>
+            </div>
+            <form class="storeForm" action="#">
+                <input class="storeinput" type="search" placeholder="搜索商家、商品" autocomplete="off" name="">
+            </form>
+            <div class="searchword">
+
+            </div>
+        </div>
+        <div class="swipe" id="mySwipe">
+            <div class="swipe-wrap">
+            </div>
+            <ul id="position" class="hidden">
+                <li class="cur"></li>
+                <li style="margin-left:-5px"></li>
+            </ul>
+        </div>
+        <h4 class="store-title">推荐商家</h4>
+        <ul class="store-content"></ul>
+    </div>
+    <!-- 食品详情页 -->
+    <div class="section" id="fooddetail">
+        <div class="food-pic">
+
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBzdHlsZT0iYmFja2dyb3VuZDojZmZmIiB2aWV3Qm94PSIwIDAgMTA4MCAxNjkzIj48ZGVmcz48cGF0aCBpZD0iYiIgZD0iTTEgMGgyMTZ2MTE0OEgxeiIvPjxmaWx0ZXIgaWQ9ImEiIHdpZHRoPSIyMDAlIiBoZWlnaHQ9IjIwMCUiIHg9Ii01MCUiIHk9Ii01MCUiIGZpbHRlclVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+PGZlT2Zmc2V0IGR4PSIxIiBpbj0iU291cmNlQWxwaGEiIHJlc3VsdD0ic2hhZG93T2Zmc2V0T3V0ZXIxIi8+PGZlQ29sb3JNYXRyaXggaW49InNoYWRvd09mZnNldE91dGVyMSIgdmFsdWVzPSIwIDAgMCAwIDAuOTMzMzMzMzMzIDAgMCAwIDAgMC45MzMzMzMzMzMgMCAwIDAgMCAwLjkzMzMzMzMzMyAwIDAgMCAxIDAiLz48L2ZpbHRlcj48cGF0aCBpZD0iZCIgZD0iTTAgMGgyMTV2MTQ3LjI3NkgweiIvPjxmaWx0ZXIgaWQ9ImMiIHdpZHRoPSIyMDAlIiBoZWlnaHQ9IjIwMCUiIHg9Ii01MCUiIHk9Ii01MCUiIGZpbHRlclVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+PGZlT2Zmc2V0IGR5PSIxIiBpbj0iU291cmNlQWxwaGEiIHJlc3VsdD0ic2hhZG93T2Zmc2V0T3V0ZXIxIi8+PGZlQ29sb3JNYXRyaXggaW49InNoYWRvd09mZnNldE91dGVyMSIgdmFsdWVzPSIwIDAgMCAwIDAuOTMzMzMzMzMzIDAgMCAwIDAgMC45MzMzMzMzMzMgMCAwIDAgMCAwLjkzMzMzMzMzMyAwIDAgMCAxIDAiLz48L2ZpbHRlcj48cGF0aCBpZD0iZiIgZD0iTTAgMGgyMTV2MTQ3LjI3NkgweiIvPjxmaWx0ZXIgaWQ9ImUiIHdpZHRoPSIyMDAlIiBoZWlnaHQ9IjIwMCUiIHg9Ii01MCUiIHk9Ii01MCUiIGZpbHRlclVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+PGZlT2Zmc2V0IGR5PSIxIiBpbj0iU291cmNlQWxwaGEiIHJlc3VsdD0ic2hhZG93T2Zmc2V0T3V0ZXIxIi8+PGZlQ29sb3JNYXRyaXggaW49InNoYWRvd09mZnNldE91dGVyMSIgdmFsdWVzPSIwIDAgMCAwIDAuOTMzMzMzMzMzIDAgMCAwIDAgMC45MzMzMzMzMzMgMCAwIDAgMCAwLjkzMzMzMzMzMyAwIDAgMCAxIDAiLz48L2ZpbHRlcj48cGF0aCBpZD0iaCIgZD0iTTAgMGgyMTV2MTQ3LjI3NkgweiIvPjxmaWx0ZXIgaWQ9ImciIHdpZHRoPSIyMDAlIiBoZWlnaHQ9IjIwMCUiIHg9Ii01MCUiIHk9Ii01MCUiIGZpbHRlclVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+PGZlT2Zmc2V0IGR5PSIxIiBpbj0iU291cmNlQWxwaGEiIHJlc3VsdD0ic2hhZG93T2Zmc2V0T3V0ZXIxIi8+PGZlQ29sb3JNYXRyaXggaW49InNoYWRvd09mZnNldE91dGVyMSIgdmFsdWVzPSIwIDAgMCAwIDAuOTMzMzMzMzMzIDAgMCAwIDAgMC45MzMzMzMzMzMgMCAwIDAgMCAwLjkzMzMzMzMzMyAwIDAgMCAxIDAiLz48L2ZpbHRlcj48cGF0aCBpZD0iaiIgZD0iTTAgMGgyMTV2MTQ3LjI3NkgweiIvPjxmaWx0ZXIgaWQ9ImkiIHdpZHRoPSIyMDAlIiBoZWlnaHQ9IjIwMCUiIHg9Ii01MCUiIHk9Ii01MCUiIGZpbHRlclVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+PGZlT2Zmc2V0IGR5PSIxIiBpbj0iU291cmNlQWxwaGEiIHJlc3VsdD0ic2hhZG93T2Zmc2V0T3V0ZXIxIi8+PGZlQ29sb3JNYXRyaXggaW49InNoYWRvd09mZnNldE91dGVyMSIgdmFsdWVzPSIwIDAgMCAwIDAuOTMzMzMzMzMzIDAgMCAwIDAgMC45MzMzMzMzMzMgMCAwIDAgMCAwLjkzMzMzMzMzMyAwIDAgMCAxIDAiLz48L2ZpbHRlcj48cGF0aCBpZD0ibCIgZD0iTTAgMGgyMTV2MTQ3LjI3NkgweiIvPjxmaWx0ZXIgaWQ9ImsiIHdpZHRoPSIyMDAlIiBoZWlnaHQ9IjIwMCUiIHg9Ii01MCUiIHk9Ii01MCUiIGZpbHRlclVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+PGZlT2Zmc2V0IGR5PSIxIiBpbj0iU291cmNlQWxwaGEiIHJlc3VsdD0ic2hhZG93T2Zmc2V0T3V0ZXIxIi8+PGZlQ29sb3JNYXRyaXggaW49InNoYWRvd09mZnNldE91dGVyMSIgdmFsdWVzPSIwIDAgMCAwIDAuOTMzMzMzMzMzIDAgMCAwIDAgMC45MzMzMzMzMzMgMCAwIDAgMCAwLjkzMzMzMzMzMyAwIDAgMCAxIDAiLz48L2ZpbHRlcj48cGF0aCBpZD0ibiIgZD0iTTAgMGgyMTV2MTQ3LjI3NkgweiIvPjxmaWx0ZXIgaWQ9Im0iIHdpZHRoPSIyMDAlIiBoZWlnaHQ9IjIwMCUiIHg9Ii01MCUiIHk9Ii01MCUiIGZpbHRlclVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+PGZlT2Zmc2V0IGR5PSIxIiBpbj0iU291cmNlQWxwaGEiIHJlc3VsdD0ic2hhZG93T2Zmc2V0T3V0ZXIxIi8+PGZlQ29sb3JNYXRyaXggaW49InNoYWRvd09mZnNldE91dGVyMSIgdmFsdWVzPSIwIDAgMCAwIDAuOTMzMzMzMzMzIDAgMCAwIDAgMC45MzMzMzMzMzMgMCAwIDAgMCAwLjkzMzMzMzMzMyAwIDAgMCAxIDAiLz48L2ZpbHRlcj48cmVjdCBpZD0ibyIgd2lkdGg9IjE2OCIgaGVpZ2h0PSIxNTguNjA1IiByeD0iMTIiLz48cmVjdCBpZD0icCIgd2lkdGg9IjE2OCIgaGVpZ2h0PSIxNTguNjA1IiByeD0iMTIiLz48cmVjdCBpZD0icSIgd2lkdGg9IjE2OCIgaGVpZ2h0PSIxNTguNjA1IiByeD0iMTIiLz48cmVjdCBpZD0iciIgd2lkdGg9IjE2OCIgaGVpZ2h0PSIxNTguOTExIiByeD0iMTIiLz48cmVjdCBpZD0icyIgd2lkdGg9IjE2OCIgaGVpZ2h0PSIxNTguOTExIiByeD0iMTIiLz48cGF0aCBpZD0idSIgZD0iTTAgMGgxMDgwdjEyMEgweiIvPjxmaWx0ZXIgaWQ9InQiIHdpZHRoPSIyMDAlIiBoZWlnaHQ9IjIwMCUiIHg9Ii01MCUiIHk9Ii01MCUiIGZpbHRlclVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+PGZlT2Zmc2V0IGR5PSIxIiBpbj0iU291cmNlQWxwaGEiIHJlc3VsdD0ic2hhZG93T2Zmc2V0T3V0ZXIxIi8+PGZlQ29sb3JNYXRyaXggaW49InNoYWRvd09mZnNldE91dGVyMSIgdmFsdWVzPSIwIDAgMCAwIDAuOTMzMzMzMzMzIDAgMCAwIDAgMC45MzMzMzMzMzMgMCAwIDAgMCAwLjkzMzMzMzMzMyAwIDAgMCAxIDAiLz48L2ZpbHRlcj48cGF0aCBpZD0idiIgZD0iTTAgMGgxMDgwdjQyNkgweiIvPjwvZGVmcz48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIDU0NikiPjx1c2UgZmlsbD0iIzAwMCIgZmlsdGVyPSJ1cmwoI2EpIiB4bGluazpocmVmPSIjYiIvPjx1c2UgZmlsbD0iI0Y2RjZGNiIgeGxpbms6aHJlZj0iI2IiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA2OTMuMjc2KSI+PHVzZSBmaWxsPSIjMDAwIiBmaWx0ZXI9InVybCgjYykiIHhsaW5rOmhyZWY9IiNkIi8+PHVzZSBmaWxsPSIjRjZGNkY2IiB4bGluazpocmVmPSIjZCIvPjwvZz48cGF0aCBmaWxsPSIjZWVlIiBkPSJNMjkgNzQ5LjkyMWgxNDR2MzMuOTg3SDI5eiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgNTQ2KSI+PHVzZSBmaWxsPSIjMDAwIiBmaWx0ZXI9InVybCgjZSkiIHhsaW5rOmhyZWY9IiNmIi8+PHVzZSBmaWxsPSIjRjZGNkY2IiB4bGluazpocmVmPSIjZiIvPjwvZz48cGF0aCBmaWxsPSIjZWVlIiBkPSJNMjkgNjAyLjY0NWgxNDR2MzMuOTg3SDI5eiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIDg0MSkiPjx1c2UgZmlsbD0iIzAwMCIgZmlsdGVyPSJ1cmwoI2cpIiB4bGluazpocmVmPSIjaCIvPjx1c2UgZmlsbD0iI0Y2RjZGNiIgeGxpbms6aHJlZj0iI2giLz48L2c+PHBhdGggZmlsbD0iI2VlZSIgZD0iTTI4IDg5Ny42NDVoMTQ0djMzLjk4N0gyOHoiLz48Zz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMSA5ODkpIj48dXNlIGZpbGw9IiMwMDAiIGZpbHRlcj0idXJsKCNpKSIgeGxpbms6aHJlZj0iI2oiLz48dXNlIGZpbGw9IiNGNkY2RjYiIHhsaW5rOmhyZWY9IiNqIi8+PC9nPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0yOCAxMDQ1LjY0NWgxNDR2MzMuOTg3SDI4eiIvPjwvZz48Zz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMSAxMTM3KSI+PHVzZSBmaWxsPSIjMDAwIiBmaWx0ZXI9InVybCgjaykiIHhsaW5rOmhyZWY9IiNsIi8+PHVzZSBmaWxsPSIjRjZGNkY2IiB4bGluazpocmVmPSIjbCIvPjwvZz48cGF0aCBmaWxsPSIjZWVlIiBkPSJNMjggMTE5My42NDVoMTQ0djMzLjk4N0gyOHoiLz48L2c+PGc+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEgMTI4NSkiPjx1c2UgZmlsbD0iIzAwMCIgZmlsdGVyPSJ1cmwoI20pIiB4bGluazpocmVmPSIjbiIvPjx1c2UgZmlsbD0iI0Y2RjZGNiIgeGxpbms6aHJlZj0iI24iLz48L2c+PHBhdGggZmlsbD0iI2VlZSIgZD0iTTI4IDEzNDEuNjQ1aDE0NHYzMy45ODdIMjh6Ii8+PC9nPjxnPjxwYXRoIGZpbGw9IiNFRUUiIGQ9Ik0yNDggNzc5LjE4OGg4MzN2Ljk0NEgyNDh6Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTgxIDY4My44MzYpIj48ZWxsaXBzZSBjeD0iMzUiIGN5PSIzMy4wNDMiIGZpbGw9IiNlZWUiIHJ4PSIzNSIgcnk9IjMzLjA0MyIvPjxwYXRoIGZpbGw9IiNGRkYiIGQ9Ik0zMi4xNjggMzAuMjFIMTkuODI1QTIuODI2IDIuODI2IDAgMCAwIDE3IDMzLjA0NGEyLjgzIDIuODMgMCAwIDAgMi44MjUgMi44MzJoMTIuMzQzdjEyLjM0M0EyLjgyNiAyLjgyNiAwIDAgMCAzNSA1MS4wNDNhMi44MyAyLjgzIDAgMCAwIDIuODMyLTIuODI1VjM1Ljg3NWgxMi4zNDNBMi44MjYgMi44MjYgMCAwIDAgNTMgMzMuMDQzYTIuODMgMi44MyAwIDAgMC0yLjgyNS0yLjgzMkgzNy44MzJWMTcuODY4QTIuODI2IDIuODI2IDAgMCAwIDM1IDE1LjA0M2EyLjgzIDIuODMgMCAwIDAtMi44MzIgMi44MjVWMzAuMjF6Ii8+PC9nPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik00NDYgNjk4Ljk0aDgwdjM5LjY1MmgtODB6TTQ0NiA2MzguNTJoMzAwdjI4LjMyMkg0NDZ6Ii8+PHVzZSBmaWxsPSIjZWVlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDggNTc4LjA5OSkiIHhsaW5rOmhyZWY9IiNvIi8+PHBhdGggZmlsbD0iI2VlZSIgZD0iTTQ0NiA1NzguMDk5aDQwMHYzOS42NUg0NDZ6Ii8+PGc+PHBhdGggZmlsbD0iI0VFRSIgZD0iTTI0OCAxMDIzLjcwNGg4MzN2Ljk0NEgyNDh6Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTgxIDkyOC4zNTIpIj48ZWxsaXBzZSBjeD0iMzUiIGN5PSIzMy4wNDMiIGZpbGw9IiNlZWUiIHJ4PSIzNSIgcnk9IjMzLjA0MyIvPjxwYXRoIGZpbGw9IiNGRkYiIGQ9Ik0zMi4xNjggMzAuMjFIMTkuODI1QTIuODI2IDIuODI2IDAgMCAwIDE3IDMzLjA0NGEyLjgzIDIuODMgMCAwIDAgMi44MjUgMi44MzJoMTIuMzQzdjEyLjM0M0EyLjgyNiAyLjgyNiAwIDAgMCAzNSA1MS4wNDNhMi44MyAyLjgzIDAgMCAwIDIuODMyLTIuODI1VjM1Ljg3NWgxMi4zNDNBMi44MjYgMi44MjYgMCAwIDAgNTMgMzMuMDQzYTIuODMgMi44MyAwIDAgMC0yLjgyNS0yLjgzMkgzNy44MzJWMTcuODY4QTIuODI2IDIuODI2IDAgMCAwIDM1IDE1LjA0M2EyLjgzIDIuODMgMCAwIDAtMi44MzIgMi44MjVWMzAuMjF6Ii8+PC9nPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik00NDYgOTQzLjQ1N2g4MHYzOS42NTFoLTgwek00NDYgODgzLjAzNmgzMDB2MjguMzIySDQ0NnoiLz48dXNlIGZpbGw9IiNlZWUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0OCA4MjIuNjE1KSIgeGxpbms6aHJlZj0iI3AiLz48cGF0aCBmaWxsPSIjZWVlIiBkPSJNNDQ2IDgyMi42MTVoNDAwdjM5LjY1MUg0NDZ6Ii8+PC9nPjxnPjxwYXRoIGZpbGw9IiNFRUUiIGQ9Ik0yNDggMTI2OC4yMmg4MzN2Ljk0NUgyNDh6Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTgxIDExNzIuODY4KSI+PGVsbGlwc2UgY3g9IjM1IiBjeT0iMzMuMDQzIiBmaWxsPSIjZWVlIiByeD0iMzUiIHJ5PSIzMy4wNDMiLz48cGF0aCBmaWxsPSIjRkZGIiBkPSJNMzIuMTY4IDMwLjIxSDE5LjgyNUEyLjgyNiAyLjgyNiAwIDAgMCAxNyAzMy4wNDRhMi44MyAyLjgzIDAgMCAwIDIuODI1IDIuODMyaDEyLjM0M3YxMi4zNDNBMi44MjYgMi44MjYgMCAwIDAgMzUgNTEuMDQzYTIuODMgMi44MyAwIDAgMCAyLjgzMi0yLjgyNVYzNS44NzVoMTIuMzQzQTIuODI2IDIuODI2IDAgMCAwIDUzIDMzLjA0M2EyLjgzIDIuODMgMCAwIDAtMi44MjUtMi44MzJIMzcuODMyVjE3Ljg2OEEyLjgyNiAyLjgyNiAwIDAgMCAzNSAxNS4wNDNhMi44MyAyLjgzIDAgMCAwLTIuODMyIDIuODI1VjMwLjIxeiIvPjwvZz48cGF0aCBmaWxsPSIjZWVlIiBkPSJNNDQ2IDExODcuOTc0aDgwdjM5LjY1aC04MHpNNDQ2IDExMjcuNTUzaDMwMHYyOC4zMjJINDQ2eiIvPjx1c2UgZmlsbD0iI2VlZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQ4IDEwNjcuMTMyKSIgeGxpbms6aHJlZj0iI3EiLz48cGF0aCBmaWxsPSIjZWVlIiBkPSJNNDQ2IDEwNjcuMTMyaDQwMHYzOS42NUg0NDZ6Ii8+PC9nPjxnPjxwYXRoIGZpbGw9IiNFRUUiIGQ9Ik0yNDggMTUxMy4xMjRoODMzdi45NDZIMjQ4eiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk4MSAxNDE3LjU4OSkiPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjMzLjEwNiIgZmlsbD0iI2VlZSIgcng9IjM1IiByeT0iMzMuMTA2Ii8+PHBhdGggZmlsbD0iI0ZGRiIgZD0iTTMyLjE2MiAzMC4yNjlIMTkuODRhMi44MzggMi44MzggMCAxIDAgMCA1LjY3NWgxMi4zMjJ2MTIuMzIzYTIuODM4IDIuODM4IDAgMSAwIDUuNjc2IDBWMzUuOTQ0SDUwLjE2YTIuODM4IDIuODM4IDAgMSAwIDAtNS42NzVIMzcuODM4VjE3Ljk0NmEyLjgzOCAyLjgzOCAwIDEgMC01LjY3NiAwVjMwLjI3eiIvPjwvZz48cGF0aCBmaWxsPSIjZWVlIiBkPSJNNDQ2IDE0MzIuNzIzaDgwdjM5LjcyOGgtODB6TTQ0NiAxMzcyLjE4NWgzMDB2MjguMzc3SDQ0NnoiLz48dXNlIGZpbGw9IiNlZWUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0OCAxMzExLjY0OCkiIHhsaW5rOmhyZWY9IiNyIi8+PHBhdGggZmlsbD0iI2VlZSIgZD0iTTQ0NiAxMzExLjY0OGg0MDB2MzkuNzI4SDQ0NnoiLz48L2c+PGc+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTgxIDE2NDcuMDQpIj48ZWxsaXBzZSBjeD0iMzUiIGN5PSIzMy4xMDYiIGZpbGw9IiNlZWUiIHJ4PSIzNSIgcnk9IjMzLjEwNiIvPjxwYXRoIGZpbGw9IiNGRkYiIGQ9Ik0zMi4xNjIgMzAuMjY5SDE5Ljg0YTIuODM4IDIuODM4IDAgMSAwIDAgNS42NzVoMTIuMzIydjEyLjMyM2EyLjgzOCAyLjgzOCAwIDEgMCA1LjY3NiAwVjM1Ljk0NEg1MC4xNmEyLjgzOCAyLjgzOCAwIDEgMCAwLTUuNjc1SDM3LjgzOFYxNy45NDZhMi44MzggMi44MzggMCAxIDAtNS42NzYgMFYzMC4yN3oiLz48L2c+PHBhdGggZmlsbD0iI2VlZSIgZD0iTTQ0NiAxNjYyLjE3NGg4MHYzOS43MjhoLTgwek00NDYgMTYwMS42MzZoMzAwdjI4LjM3N0g0NDZ6Ii8+PHVzZSBmaWxsPSIjZWVlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDggMTU0MS4wOTkpIiB4bGluazpocmVmPSIjcyIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik00NDYgMTU0MS4wOTloNDAwdjM5LjcyOEg0NDZ6Ii8+PC9nPjwvZz48Zz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDQyNikiPjx1c2UgZmlsbD0iIzAwMCIgZmlsdGVyPSJ1cmwoI3QpIiB4bGluazpocmVmPSIjdSIvPjx1c2UgZmlsbD0iI0ZGRiIgeGxpbms6aHJlZj0iI3UiLz48L2c+PHBhdGggZmlsbD0iI2VlZSIgZD0iTTI0NiA0NjFoOTR2NTBoLTk0ek03OTggNDYxaDk0djUwaC05NHoiLz48L2c+PGc+PG1hc2sgaWQ9InciIGZpbGw9IiNmZmYiPjx1c2UgeGxpbms6aHJlZj0iI3YiLz48L21hc2s+PHVzZSBmaWxsPSIjZWVlIiB4bGluazpocmVmPSIjdiIvPjxwYXRoIGZpbGw9IiNGNkY2RjYiIGQ9Ik0zMjggNDdoNjAwdjYxLjZIMzI4ek0zMjggMTI5aDUwMHY0MC4xMkgzMjh6TTMyOCAyMjhoNzA0djM4LjE4NUgzMjh6TTQ1IDM0Mi40NzFoOTkwdjUwLjExOEg0NXoiIG1hc2s9InVybCgjdykiLz48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeD0iNDUiIHk9IjQ3IiBmaWxsPSIjRjZGNkY2IiBtYXNrPSJ1cmwoI3cpIiByeD0iNiIvPjwvZz48L2c+PC9zdmc+"
+                alt="" />
+        </div>
+        <section>
+            <div class="top"></div>
+            <div class="food-tab">
+                <a href="javacript:;">
+                    <span class="active">商品</span>
+                </a>
+                <a href="javacript:;">
+                    <span>评价</span>
+                </a>
+            </div>
+            <div class="food-list">
+                <div class="food-left">
+                    <ul class="food-nav">
+                    </ul>
+                </div>
+                <div class="food-right">
+                    <div class="food-item">
+
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="food-bar">
+                    <div class="food-shade" sty1le="display:none;"></div>
+                    <div class="cart-list">
+                        <div class="cart-title">
+                            <span>购物车</span>
+                            <a class="clear-all">
+                                <i class="icon-trash"></i>清空
+                            </a>
+                        </div>
+                        <ul class="cart-content">
+
+
+                        </ul>
+                    </div>
+
+                    <div class="food-cart">
+                        <span class="btn-cart">
+                            <i class="icon-shopping-cart"></i>
+                            <span class="totalnum">0</span>
+                        </span>
+                        <div class="cart-price">
+                            <h3 class="cart-totleprice">
+                                ￥0
+                            </h3>
+                            <span class="cart-sendprice">
+                                配送费￥1
+                            </span>
+                        </div>
+                        <div class="cart-pricespread">
+                            还差15元起送
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart-footer"></div>
+        </section>
+    </div>
+    <!-- 商家搜索页 -->
+    <div class="section" id="store-search">
+        <div class="top">
+            <a onClick="javascript:history.back(-1);">&lt;</a>
+            <form class="storeSearchForm" action="#">
+                <input type="search" class="storesearchinput" autocomplete="off" name="" placeholder="请输入商品名称">
+            </form>
+        </div>
+        <div class="top-box"></div>
+        <ul class="store-content"></ul>
+    </div>
+    <script src="lib/zepto.js"></script>
+    <script src="plugin/swipe.js"></script>
+    <script src="plugin/iscroll.js"></script>
+    <script src="js/widget/cartList.js"></script>
+    <script src="js/widget/shopCart.js"></script>
+    <script src="js/module/searchmodule.js"></script>
+    <script src="js/module/storemodule.js"></script>
+    <script src="js/module/fooddetailmodule.js"></script>
+    <script src="js/module/storesearchmodule.js"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>
